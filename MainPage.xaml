@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LocationHeatMapApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+    Title="MainView"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" BackgroundColor="#4527A0" Padding="18,14">
+            <Label Text="Location Heat Map"
+                   TextColor="White"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+        </Grid>
+
+        <maps:Map x:Name="LocationMap"
+                  Grid.Row="1"
+                  IsShowingUser="True"
+                  MapType="Street" />
+
+        <VerticalStackLayout Grid.Row="2"
+                             Padding="14,10"
+                             Spacing="8"
+                             BackgroundColor="White">
+            <Label x:Name="StatusLabel"
+                   Text="Ready. Tap Start Tracking to begin."
+                   FontSize="13"
+                   TextColor="#333333" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="TrackButton"
+                        Grid.Column="0"
+                        Text="Start Tracking"
+                        Clicked="OnTrackButtonClicked"
+                        BackgroundColor="#4527A0"
+                        TextColor="White" />
+                <Button Grid.Column="1"
+                        Text="My Location"
+                        Clicked="OnMyLocationClicked"
+                        BackgroundColor="#1976D2"
+                        TextColor="White" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Label x:Name="CountLabel"
+                       Grid.Column="0"
+                       Text="Saved points: 0"
+                       VerticalOptions="Center"
+                       FontSize="12" />
+                <Button Grid.Column="1"
+                        Text="Clear History"
+                        Clicked="OnClearHistoryClicked"
+                        FontSize="12"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="#333333" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
